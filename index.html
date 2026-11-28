@@ -4,79 +4,362 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>آکادمی آشپزی مسترشف | MasterChef Culinary Academy</title>
-  <meta name="description" content="آموزش حرفه‌ای آشپزی ایرانی و بین‌المللی توسط مسترشف جعفری">
+  <meta name="description" content="آموزش حرفه‌ای آشپزی ایرانی و ملل توسط مسترشف جعفری | Professional Persian & International Cooking Education by MasterChef Jafari">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
       --ink: #070605;
       --gold: #e0c27a;
+      --gold-dark: #d4b15a;
       --ivory: #f6f1e7;
+      --muted: #a89f8f;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-family: 'Vazirmatn', system-ui, sans-serif;
       background: var(--ink);
       color: var(--ivory);
       line-height: 1.7;
+      overflow-x: hidden;
     }
-    header, main, footer {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 2rem 1.5rem;
+    .en { display: none; }
+    body.en .fa { display: none; }
+    body.en .en { display: inline; }
+    body.en { direction: ltr; }
+    h1, h2, h3, .logo-text { font-family: 'Playfair Display', serif; }
+    a { color: var(--gold); text-decoration: none; transition: .3s; }
+    a:hover { color: var(--ivory); }
+    img { max-width: 100%; display: block; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(7,6,5,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(224,194,122,.15);
     }
-    h1, h2 {
-      color: var(--gold);
-      font-weight: 500;
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 72px;
     }
-    a {
-      color: var(--gold);
-      text-decoration: none;
+    .logo { display: flex; align-items: center; gap: .75rem; font-weight: 600; color: var(--gold); font-size: 1.15rem; }
+    .logo-icon { width: 36px; height: 36px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--ink); font-weight: 700; }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--ivory); font-size: .95rem; }
+    .nav-links a:hover { color: var(--gold); }
+    .lang-switch {
+      background: transparent; border: 1px solid var(--gold); color: var(--gold);
+      padding: .4rem .9rem; border-radius: 999px; cursor: pointer; font-family: inherit;
     }
+    .lang-switch:hover { background: var(--gold); color: var(--ink); }
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, rgba(7,6,5,.75), rgba(7,6,5,.4)), url('images/chef-hero.webp') center/cover no-repeat;
+      position: relative; padding-top: 72px;
+    }
+    .hero-content { max-width: 680px; }
+    .hero h1 {
+      font-size: clamp(2.8rem, 6vw, 4.5rem); color: var(--gold);
+      line-height: 1.1; margin-bottom: 1rem;
+    }
+    .hero p { font-size: 1.2rem; margin-bottom: 2rem; color: var(--ivory); }
     .btn {
-      display: inline-block;
-      margin-top: 1rem;
-      padding: 0.6rem 1.2rem;
-      border: 1px solid var(--gold);
-      border-radius: 999px;
-      color: var(--gold);
+      display: inline-block; padding: .85rem 1.8rem; border-radius: 999px;
+      background: var(--gold); color: var(--ink); font-weight: 600; margin-left: .5rem;
     }
-    section {
-      margin: 3rem 0;
+    .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+    .btn:hover { transform: translateY(-2px); }
+    section { padding: 6rem 0; }
+    .section-title {
+      text-align: center; margin-bottom: 3rem;
+    }
+    .section-title h2 { font-size: 2.5rem; color: var(--gold); margin-bottom: .5rem; }
+    .section-title p { color: var(--muted); }
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .edu-card {
+      background: #111; border: 1px solid rgba(224,194,122,.15);
+      border-radius: 16px; overflow: hidden; transition: .3s;
+    }
+    .edu-card:hover { transform: translateY(-8px); border-color: var(--gold); }
+    .edu-card img { height: 260px; object-fit: cover; width: 100%; }
+    .edu-card-content { padding: 1.75rem; }
+    .edu-card h3 { color: var(--gold); font-size: 1.6rem; margin-bottom: .5rem; }
+    .recipes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
+    .recipe-card {
+      background: #111; border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(224,194,122,.1);
+    }
+    .recipe-card img { height: 220px; object-fit: cover; width: 100%; }
+    .recipe-card-content { padding: 1.25rem; }
+    .tag { display: inline-block; background: rgba(224,194,122,.15); color: var(--gold); padding: .2rem .6rem; border-radius: 999px; font-size: .8rem; margin-bottom: .5rem; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: center; }
+    .about-img { border-radius: 16px; overflow: hidden; border: 1px solid rgba(224,194,122,.2); }
+    .community {
+      background: linear-gradient(180deg, transparent, rgba(224,194,122,.04));
+    }
+    .community-box {
+      background: #111; border: 1px solid rgba(224,194,122,.2); border-radius: 20px;
+      padding: 3rem; text-align: center; max-width: 800px; margin: 0 auto;
+    }
+    .form { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; max-width: 480px; margin-left: auto; margin-right: auto; }
+    input, textarea {
+      background: #0a0908; border: 1px solid rgba(224,194,122,.25); color: var(--ivory);
+      padding: .9rem 1rem; border-radius: 10px; font-family: inherit;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--gold); }
+    .gallery-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; }
+    .gallery-grid img { height: 280px; object-fit: cover; border-radius: 12px; width: 100%; }
+    footer {
+      background: #050403; border-top: 1px solid rgba(224,194,122,.15);
+      padding: 3rem 0 1.5rem; text-align: center;
+    }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; margin: 1rem 0; flex-wrap: wrap; }
+    .disclaimer { font-size: .8rem; color: var(--muted); margin-top: 1.5rem; }
+    @media (max-width: 900px) {
+      .edu-grid, .about-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-grid img { height: 220px; }
     }
   </style>
 </head>
 <body>
   <header>
-    <h1>آکادمی آشپزی مسترشف</h1>
-    <p>MasterChef Culinary Academy</p>
-    <p>آموزش حرفه‌ای آشپزی ایرانی و بین‌المللی · Chef Jafari</p>
+    <nav class="container">
+      <div class="logo">
+        <div class="logo-icon">MC</div>
+        <span class="logo-text fa">آکادمی آشپزی مسترشف</span>
+        <span class="logo-text en">MasterChef Culinary Academy</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#education" class="fa">آموزش</a><a href="#education" class="en">Education</a></li>
+        <li><a href="#recipes" class="fa">دستورها</a><a href="#recipes" class="en">Recipes</a></li>
+        <li><a href="#lari" class="fa">کباب لاری</a><a href="#lari" class="en">Lari Kebab</a></li>
+        <li><a href="#about" class="fa">درباره مدرس</a><a href="#about" class="en">About</a></li>
+        <li><a href="#community" class="fa">انجمن سرآشپزان</a><a href="#community" class="en">Chef Community</a></li>
+      </ul>
+      <button class="lang-switch" onclick="toggleLang()">English / فارسی</button>
+    </nav>
   </header>
 
-  <main>
-    <section id="about">
-      <h2>درباره ما</h2>
-      <p>آکادمی آشپزی مسترشف، تحت هدایت مسترشف جعفری، مرجعی معتبر برای آموزش حرفه‌ای آشپزی ایرانی و بین‌المللی است.</p>
-      <p>رسالت این آکادمی، انتقال دانش کاربردی، تکنیک‌های دقیق و میراث غنی آشپزی ایرانی و سایر فرهنگ‌های غذایی جهان به علاقه‌مندان و متخصصان صنعت غذاست. آموزش‌ها بر پایه تجربه واقعی آشپزخانه، انتخاب مواد اولیه باکیفیت و استانداردهای ارائه حرفه‌ای بنا شده‌اند.</p>
-      <p>آشپزی را ترکیبی از هنر، دانش و تجربه می‌دانیم. از مبانی پایه تا تکنیک‌های پیشرفته، مسیر یادگیری به‌گونه‌ای طراحی شده است که هر فرد بتواند مهارت خود را به‌صورت هدفمند و مرحله‌به‌مرحله ارتقا دهد.</p>
-      <p>مسترشف جعفری، با بیش از سی سال تجربه در آشپزی و مدیریت آشپزخانه‌های حرفه‌ای، مدرس بنیان‌گذار آکادمی است و دانش و مهارت خود را به‌صورت مستقیم و عملی در اختیار دانش‌آموزان قرار می‌دهد.</p>
-    </section>
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1 class="fa">آشپزی را حرفه‌ای یاد بگیر</h1>
+        <h1 class="en">Learn Cooking Professionally</h1>
+        <p class="fa">آکادمی آشپزی مسترشف، تحت هدایت مسترشف جعفری — آموزش کاربردی آشپزی ایرانی و آشپزی ملل برای علاقه‌مندان و متخصصان صنعت غذا.</p>
+        <p class="en">MasterChef Culinary Academy, led by MasterChef Jafari — practical education in Iranian and world cuisines for enthusiasts and food professionals.</p>
+        <a href="#education" class="btn fa">شروع یادگیری</a>
+        <a href="#education" class="btn en">Start Learning</a>
+        <a href="#community" class="btn btn-outline fa">پیوستن به انجمن</a>
+        <a href="#community" class="btn btn-outline en">Join the Community</a>
+      </div>
+    </div>
+  </section>
 
-    <section id="recipes">
-      <h2>دستورهای پخت — غذاهای ایرانی</h2>
-      <article>
-        <h3>شیشلیک کباب</h3>
-        <p>کباب معروف دنده‌های بره از شاندیز. آبدار، دودی و با طعم غنی.</p>
-      </article>
-      <article>
-        <h3>جوجه کباب زعفرانی</h3>
-        <p>کلاسیک محبوب ایرانی با رنگ طلایی و عطر لطیف زعفران.</p>
-      </article>
-      <p><a class="btn" href="#">مشاهده دستورهای کامل</a></p>
-    </section>
-  </main>
+  <section id="education">
+    <div class="container">
+      <div class="section-title">
+        <h2 class="fa">مسیر یادگیری شما</h2>
+        <h2 class="en">Your Learning Path</h2>
+        <p class="fa">آموزش به دو بخش اصلی تقسیم شده است</p>
+        <p class="en">Education is divided into two main sections</p>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <img src="images/dish-iranian.jpg" alt="Iranian Cuisine">
+          <div class="edu-card-content">
+            <h3 class="fa">۱. آشپزی ایرانی</h3>
+            <h3 class="en">1. Iranian Cuisine</h3>
+            <p class="fa">از برنج زعفرانی و کباب‌های سنتی تا غذاهای محلی مناطق مختلف ایران. تکنیک‌های اصیل، مواد اولیه و طعم‌های واقعی.</p>
+            <p class="en">From saffron rice and traditional kebabs to regional Iranian dishes. Authentic techniques, ingredients and true flavors.</p>
+          </div>
+        </div>
+        <div class="edu-card">
+          <img src="images/dish-international.jpg" alt="World Cuisine">
+          <div class="edu-card-content">
+            <h3 class="fa">۲. آشپزی ملل</h3>
+            <h3 class="en">2. World Cuisines</h3>
+            <p class="fa">تکنیک‌های بین‌المللی: از سس‌های کلاسیک فرانسوی و پاستا ایتالیایی تا غذاهای آسیایی و مدرن پلیتینگ.</p>
+            <p class="en">International techniques: from classic French sauces and Italian pasta to Asian dishes and modern plating.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="recipes" style="background:#0a0908;">
+    <div class="container">
+      <div class="section-title">
+        <h2 class="fa">دستورهای منتخب</h2>
+        <h2 class="en">Selected Recipes</h2>
+        <p class="fa">نمونه‌هایی از آشپزی ایرانی و ملل</p>
+        <p class="en">Samples from Iranian and world cuisines</p>
+      </div>
+      <div class="recipes-grid">
+        <div class="recipe-card">
+          <img src="images/dish-iranian.jpg" alt="Zereshk Polo">
+          <div class="recipe-card-content">
+            <span class="tag fa">ایرانی</span><span class="tag en">Iranian</span>
+            <h3>زرشک‌پلو با مرغ</h3>
+            <p class="fa">کلاسیک محبوب ایرانی با برنج زعفرانی و زرشک.</p>
+            <p class="en">Beloved Iranian classic with saffron rice and barberries.</p>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <img src="images/dish-kebab.jpg" alt="Kebab">
+          <div class="recipe-card-content">
+            <span class="tag fa">ایرانی</span><span class="tag en">Iranian</span>
+            <h3>کباب و جوجه کباب</h3>
+            <p class="fa">تکنیک‌های کباب‌پزی حرفه‌ای و مرینیت زعفرانی.</p>
+            <p class="en">Professional grilling techniques and saffron marinade.</p>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <img src="images/dish-international.jpg" alt="Pasta">
+          <div class="recipe-card-content">
+            <span class="tag fa">ملل</span><span class="tag en">World</span>
+            <h3>پاستا و سس‌های پایه</h3>
+            <p class="fa">اصول پخت پاستا و سس‌های کلاسیک.</p>
+            <p class="en">Pasta fundamentals and classic sauces.</p>
+          </div>
+        </div>
+        <div class="recipe-card">
+          <img src="images/dish-sushi.jpg" alt="Asian">
+          <div class="recipe-card-content">
+            <span class="tag fa">ملل</span><span class="tag en">World</span>
+            <h3>غذاهای آسیایی</h3>
+            <p class="fa">پلیتینگ ظریف و تکنیک‌های مدرن.</p>
+            <p class="en">Refined plating and modern techniques.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-img">
+          <img src="images/chef-about.png" alt="MasterChef Jafari">
+        </div>
+        <div>
+          <div class="section-title" style="text-align:right;">
+            <h2 class="fa">مسترشف جعفری</h2>
+            <h2 class="en">MasterChef Jafari</h2>
+          </div>
+          <p class="fa">سرآشپز حرفه‌ای بین‌المللی و مدرس آشپزی با بیش از ۲۰ سال تجربه در آشپزی و مدیریت آشپزخانه‌های حرفه‌ای (رستوران، هتل و خدمات غذایی صنعتی). هدف آکادمی، انتقال تجربه واقعی و آموزش کاربردی برای رشد در صنعت غذاست.</p>
+          <p class="en">International professional chef and culinary instructor with over 20 years of experience in cooking and kitchen management (restaurants, hotels and industrial food service). The academy’s goal is to transfer real experience and practical education for growth in the food industry.</p>
+          <br>
+          <img src="images/chef-teaching.png" alt="Teaching" style="border-radius:12px; margin-top:1rem;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="community" class="community">
+    <div class="container">
+      <div class="community-box">
+        <h2 class="fa" style="color:var(--gold); font-size:2.2rem; margin-bottom:1rem;">انجمن سرآشپزان</h2>
+        <h2 class="en" style="color:var(--gold); font-size:2.2rem; margin-bottom:1rem;">Chefs Community</h2>
+        <p class="fa">فضایی برای گردهمایی سرآشپزان، اشتراک تجربه، بحث تکنیک‌ها و ارتباط حرفه‌ای. برای عضویت در انجمن و دریافت اطلاع‌رسانی‌ها، فرم زیر را تکمیل کنید.</p>
+        <p class="en">A space for chefs to gather, share experiences, discuss techniques and connect professionally. Complete the form below to join the community and receive updates.</p>
+        <form class="form" action="mailto:masterchef.culinary1@gmail.com" method="post" enctype="text/plain">
+          <input type="text" name="name" placeholder="نام / Name" required>
+          <input type="email" name="email" placeholder="ایمیل / Email" required>
+          <textarea name="message" rows="3" placeholder="پیام یا علاقه‌مندی / Message or interest"></textarea>
+          <button type="submit" class="btn fa">ارسال درخواست عضویت</button>
+          <button type="submit" class="btn en">Send Membership Request</button>
+        </form>
+        <p style="margin-top:1.5rem; font-size:.9rem; color:var(--muted);">
+          Instagram: <a href="https://www.instagram.com/masterchef_culinary/" target="_blank">@masterchef_culinary</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="lari" style="background:#0a0908;">
+    <div class="container">
+      <div class="section-title">
+        <h2 class="fa">دستور ویژه: کباب لاری</h2>
+        <h2 class="en">Featured Recipe: Lari Kebab</h2>
+        <p class="fa">تفسیر پریمیوم از کباب زغالی ایرانی با گوشت بره نرم</p>
+        <p class="en">Premium interpretation of Persian charcoal-grilled kebab with tender lamb</p>
+      </div>
+      <div class="about-grid" style="margin-bottom:3rem;">
+        <div>
+          <img src="images/lari-final.jpg" alt="Lari Kebab Final" style="border-radius:16px;">
+        </div>
+        <div>
+          <h3 class="fa" style="color:var(--gold); font-size:1.8rem; margin-bottom:1rem;">ارزیابی نهایی سرآشپز</h3>
+          <h3 class="en" style="color:var(--gold); font-size:1.8rem; margin-bottom:1rem;">Chef’s Final Assessment</h3>
+          <p class="fa">کباب لاری تهیه‌شده با فیله و راسته بره، تفسیری پریمیوم از کباب زغالی ایرانی است. ترکیب گوشت نرم طبیعی، مرینیت متعادل ماست-زعفران و کباب دقیق، کبابی با بافت لطیف، طعم غنی و عطر متمایز ایرانی ایجاد می‌کند.</p>
+          <p class="en">Lari Kebab prepared with lamb tenderloin and loin represents a premium interpretation of Persian charcoal-grilled cuisine. The combination of naturally tender meat, a balanced yogurt-saffron marinade, and precise grilling produces a kebab with a delicate texture, rich flavor, and distinctive Persian aroma.</p>
+          <br>
+          <p class="fa">اصل حرفه‌ای اساسی: حفظ نرمی طبیعی گوشت بره در کنار ایجاد سطح کمی سوخته. مرینیت باید مکمل گوشت باشد تا کیفیت فیله و راسته در مرکز توجه بماند.</p>
+          <p class="en">The essential professional principle is to preserve the natural tenderness of the lamb while developing a lightly charred exterior. The marinade should complement the meat, allowing the quality of the tenderloin and loin to remain the centerpiece of the dish.</p>
+        </div>
+      </div>
+      <h3 class="fa" style="text-align:center; color:var(--gold); margin-bottom:1.5rem;">مرحله تزئین و پلیتینگ</h3>
+      <h3 class="en" style="text-align:center; color:var(--gold); margin-bottom:1.5rem;">Garnishing & Plating</h3>
+      <div class="recipes-grid">
+        <div class="recipe-card">
+          <img src="images/lari-with-chef1.jpg" alt="Chef with Lari Kebab">
+          <div class="recipe-card-content"><p class="fa">مسترشف جعفری با کباب لاری</p><p class="en">MasterChef Jafari with Lari Kebab</p></div>
+        </div>
+        <div class="recipe-card">
+          <img src="images/lari-with-chef2.jpg" alt="Plating by chef">
+          <div class="recipe-card-content"><p class="fa">تزئین توسط سرآشپز</p><p class="en">Plating by the chef</p></div>
+        </div>
+        <div class="recipe-card">
+          <img src="images/lari-with-chef3.jpg" alt="Chef portrait with dish">
+          <div class="recipe-card-content"><p class="fa">ارائه نهایی</p><p class="en">Final presentation</p></div>
+        </div>
+        <div class="recipe-card">
+          <img src="images/lari-final.jpg" alt="Lari final">
+          <div class="recipe-card-content"><p class="fa">نمای نهایی کباب لاری</p><p class="en">Final Lari Kebab</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-title">
+        <h2 class="fa">گالری</h2>
+        <h2 class="en">Gallery</h2>
+      </div>
+      <div class="gallery-grid">
+        <img src="images/chef-hero.webp" alt="Chef">
+        <img src="images/dish-kebab.jpg" alt="Kebab">
+        <img src="images/gallery.jpg" alt="Plating">
+      </div>
+    </div>
+  </section>
 
   <footer>
-    <p>© MasterChef Culinary Academy · MasterChef Jafari</p>
-    <p><a href="https://www.instagram.com/masterchef_culinary/">Instagram</a> · <a href="https://masterchefcoin.com/">MasterChef Coin</a></p>
+    <div class="container">
+      <div class="logo" style="justify-content:center; margin-bottom:1rem;">
+        <div class="logo-icon">MC</div>
+        <span>MasterChef Culinary Academy</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/masterchef_culinary/" target="_blank">Instagram</a>
+        <a href="mailto:masterchef.culinary1@gmail.com">masterchef.culinary1@gmail.com</a>
+        <a href="https://masterchefcoin.com/" target="_blank">MasterChef Coin</a>
+      </div>
+      <p>© MasterChef Culinary Academy · MasterChef Jafari</p>
+      <p class="disclaimer">This is an educational culinary project. DYOR. Not financial advice. Related to the culinary community token initiative only for context.</p>
+    </div>
   </footer>
+
+  <script>
+    function toggleLang() {
+      document.body.classList.toggle('en');
+      document.documentElement.lang = document.body.classList.contains('en') ? 'en' : 'fa';
+      document.documentElement.dir = document.body.classList.contains('en') ? 'ltr' : 'rtl';
+    }
+  </script>
 </body>
 </html>
