@@ -34,7 +34,6 @@
     a:hover { color: var(--ivory); }
     img { max-width: 100%; display: block; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
-    /* Header */
     header {
       position: fixed; top: 0; left: 0; right: 0; z-index: 100;
       background: rgba(7,6,5,.92); backdrop-filter: blur(12px);
@@ -54,7 +53,6 @@
       padding: .4rem .9rem; border-radius: 999px; cursor: pointer; font-family: inherit;
     }
     .lang-switch:hover { background: var(--gold); color: var(--ink); }
-    /* Hero */
     .hero {
       min-height: 100vh; display: flex; align-items: center;
       background: linear-gradient(135deg, rgba(7,6,5,.75), rgba(7,6,5,.4)), url('images/chef-hero.webp') center/cover no-repeat;
@@ -72,14 +70,12 @@
     }
     .btn-outline { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
     .btn:hover { transform: translateY(-2px); }
-    /* Sections */
     section { padding: 6rem 0; }
     .section-title {
       text-align: center; margin-bottom: 3rem;
     }
     .section-title h2 { font-size: 2.5rem; color: var(--gold); margin-bottom: .5rem; }
     .section-title p { color: var(--muted); }
-    /* Education */
     .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
     .edu-card {
       background: #111; border: 1px solid rgba(224,194,122,.15);
@@ -89,7 +85,6 @@
     .edu-card img { height: 260px; object-fit: cover; width: 100%; }
     .edu-card-content { padding: 1.75rem; }
     .edu-card h3 { color: var(--gold); font-size: 1.6rem; margin-bottom: .5rem; }
-    /* Recipes */
     .recipes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; }
     .recipe-card {
       background: #111; border-radius: 12px; overflow: hidden;
@@ -98,10 +93,8 @@
     .recipe-card img { height: 220px; object-fit: cover; width: 100%; }
     .recipe-card-content { padding: 1.25rem; }
     .tag { display: inline-block; background: rgba(224,194,122,.15); color: var(--gold); padding: .2rem .6rem; border-radius: 999px; font-size: .8rem; margin-bottom: .5rem; }
-    /* About */
     .about-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3rem; align-items: center; }
     .about-img { border-radius: 16px; overflow: hidden; border: 1px solid rgba(224,194,122,.2); }
-    /* Community */
     .community {
       background: linear-gradient(180deg, transparent, rgba(224,194,122,.04));
     }
@@ -115,10 +108,8 @@
       padding: .9rem 1rem; border-radius: 10px; font-family: inherit;
     }
     input:focus, textarea:focus { outline: none; border-color: var(--gold); }
-    /* Gallery */
     .gallery-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; }
     .gallery-grid img { height: 280px; object-fit: cover; border-radius: 12px; width: 100%; }
-    /* Footer */
     footer {
       background: #050403; border-top: 1px solid rgba(224,194,122,.15);
       padding: 3rem 0 1.5rem; text-align: center;
@@ -144,6 +135,7 @@
       <ul class="nav-links">
         <li><a href="#education" class="fa">آموزش</a><a href="#education" class="en">Education</a></li>
         <li><a href="#recipes" class="fa">دستورها</a><a href="#recipes" class="en">Recipes</a></li>
+        <li><a href="#royal" class="fa">کباب رویال</a><a href="#royal" class="en">Royal Kebab</a></li>
         <li><a href="#lari" class="fa">کباب لاری</a><a href="#lari" class="en">Lari Kebab</a></li>
         <li><a href="#about" class="fa">درباره مدرس</a><a href="#about" class="en">About</a></li>
         <li><a href="#community" class="fa">انجمن سرآشپزان</a><a href="#community" class="en">Chef Community</a></li>
@@ -284,6 +276,43 @@
         <p style="margin-top:1.5rem; font-size:.9rem; color:var(--muted);">
           Instagram: <a href="https://www.instagram.com/masterchef_culinary/" target="_blank">@masterchef_culinary</a>
         </p>
+      </div>
+    </div>
+  </section>
+
+  <section id="royal" style="background:#0a0908;">
+    <div class="container">
+      <div class="section-title">
+        <h2 class="fa">دستور ویژه: کباب رویال (وزیری)</h2>
+        <h2 class="en">Featured Recipe: Royal Kebab (Vaziri)</h2>
+        <p class="fa">ترکیب پریمیوم گوشت بره و مرغ زعفرانی روی یک سیخ</p>
+        <p class="en">Premium combination of tender lamb and saffron-marinated chicken on a single skewer</p>
+      </div>
+      <div class="about-grid" style="margin-bottom:3rem;">
+        <div>
+          <img src="images/dish-kebab.jpg" alt="Royal Kebab" style="border-radius:16px;">
+        </div>
+        <div>
+          <h3 class="fa" style="color:var(--gold); font-size:1.8rem; margin-bottom:1rem;">ارزیابی نهایی سرآشپز</h3>
+          <h3 class="en" style="color:var(--gold); font-size:1.8rem; margin-bottom:1rem;">Chef’s Final Assessment</h3>
+          <p class="fa">کباب رویال (وزیری) ترکیبی ظریف از دو سنت کلاسیک کباب‌پزی ایرانی است: گوشت بره نرم و سینه مرغ مرینه‌شده با زعفران. موفقیت آن به انتخاب دقیق گوشت، مرینیت متعادل، سیخ‌کشی حرفه‌ای، کنترل دمای زغال و پخت دقیق بستگی دارد.</p>
+          <p class="en">Royal Kebab (Vaziri) represents an elegant combination of two classic Persian grilling traditions: tender lamb and saffron-marinated chicken. Its success depends on precise meat selection, balanced marinades, professional skewering, charcoal temperature control, and careful cooking.</p>
+          <br>
+          <p class="fa">ویژگی‌های یک کباب رویال موفق: بره نرم و آبدار، مرغ مرطوب و معطر، عطر متعادل زعفران، سطح کباب‌شده جذاب و کاراملیزاسیون مناسب، پخت یکنواخت هر دو پروتئین.</p>
+          <p class="en">A successful Royal Kebab should demonstrate tender and juicy lamb, moist aromatic chicken, balanced saffron fragrance, attractive grilled surface, proper caramelization, and uniform cooking throughout both proteins.</p>
+        </div>
+      </div>
+      <div style="max-width:800px; margin:0 auto;">
+        <h3 class="fa" style="color:var(--gold); margin-bottom:1rem;">مواد اولیه و مرینیت</h3>
+        <h3 class="en" style="color:var(--gold); margin-bottom:1rem;">Ingredients & Marination</h3>
+        <p class="fa">بره: آب پیاز، روغن زیتون، فلفل سیاه و مقدار کمی زعفران — ۴ تا ۶ ساعت. مرغ: عصاره زعفران، آب پیاز، روغن زیتون، آب‌لیمو، ماست (اختیاری)، نمک و فلفل — ۳ تا ۴ ساعت. از اسیدیته زیاد یا مرینیت طولانی پرهیز کنید.</p>
+        <p class="en">Lamb: onion juice, olive oil, black pepper and a little saffron — 4–6 hours. Chicken: saffron infusion, onion juice, olive oil, lemon juice, yogurt (optional), salt and pepper — 3–4 hours. Avoid excessive acidity or prolonged marination.</p>
+        <br>
+        <h3 class="fa" style="color:var(--gold); margin-bottom:1rem;">روش پخت و سرو</h3>
+        <h3 class="en" style="color:var(--gold); margin-bottom:1rem;">Cooking & Serving</h3>
+        <p class="fa">سیخ‌کشی با فاصله یکنواخت. کباب روی زغال با حرارت متوسط-بالا، چرخاندن منظم، تا سطح طلایی-قهوه‌ای و داخل کاملاً پخته شود. بلافاصله داغ سرو شود با گوجه کبابی، سبزی تازه و همراهی‌های سنتی ایرانی. می‌تواند به‌تنهایی و بدون برنج ارائه شود.</p>
+        <p class="en">Skewer with consistent spacing. Grill over medium-high charcoal, turning regularly until golden-brown exterior and safe internal temperature. Serve immediately hot with grilled tomatoes, fresh herbs and traditional Persian accompaniments. Can be presented as a premium standalone dish without rice.</p>
+        <p style="margin-top:1.5rem; color:var(--muted); font-size:.9rem;">CREATED AND PRESENTED BY: MASTER CHEF JAFARI · MASTER CHEF COIN · MASTER CHEF CULINARY</p>
       </div>
     </div>
   </section>
